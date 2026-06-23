@@ -5,7 +5,7 @@
 <title>Maram English Academy</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -737,6 +737,61 @@ body.lightbox-open {
   font-size: 18px;
   padding: 8px 10px;
 }
+
+/* ── LANGUAGE SWITCHER ── */
+.lang-btn {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  cursor: pointer;
+  background: none;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  color: var(--header-text);
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.lang-btn:hover {
+  background: var(--header-hover);
+}
+
+/* ── RTL ── */
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+html[dir="rtl"] .header,
+html[dir="rtl"] .hero,
+html[dir="rtl"] .content-section,
+html[dir="rtl"] .footer {
+  direction: rtl;
+}
+
+html[dir="rtl"] .nav {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .logo-container {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .diff-item {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .benefit-item {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .plan-detail-item {
+  flex-direction: row-reverse;
+}
+
+/* ── Arabic font ── */
+html[dir="rtl"] body {
+  font-family: 'Tajawal', 'Inter', sans-serif;
+}
 </style>
 </head>
 
@@ -746,12 +801,13 @@ body.lightbox-open {
 <div class="header">
   <div class="logo-container">
     <img src="assets/img/logo.png" alt="Maram Logo">
-    <span>Maram English Academy</span>
+    <span data-i18n="logo-text">Maram English Academy</span>
   </div>
 
   <div class="nav">
-    <a onclick="showPage('home')">Home</a>
-    <a onclick="showPage('subscriptions')">Subscriptions</a>
+    <a onclick="showPage('home')" data-i18n="nav-home">Home</a>
+    <a onclick="showPage('subscriptions')" data-i18n="nav-subscriptions">Subscriptions</a>
+    <button class="lang-btn" id="langToggle" onclick="switchLang()">AR</button>
     <a id="themeToggle" onclick="toggleDark()">🌙</a>
   </div>
 </div>
@@ -761,31 +817,31 @@ body.lightbox-open {
 
   <!-- HERO -->
   <div class="hero">
-    <h1>Maram <span class="highlight">English Academy</span></h1>
-    <p class="subtitle">Learn English with Confidence</p>
-    <p>Maram English Academy is an innovative online and in-person English learning academy dedicated to helping students develop real-world communication skills through interactive, engaging, and practical lessons.</p>
+    <h1><span data-i18n="hero-title-1">Maram</span> <span class="highlight" data-i18n="hero-title-2">English Academy</span></h1>
+    <p class="subtitle" data-i18n="hero-subtitle">Learn English with Confidence</p>
+    <p data-i18n="hero-desc">Maram English Academy is an innovative online and in-person English learning academy dedicated to helping students develop real-world communication skills through interactive, engaging, and practical lessons.</p>
   </div>
 
   <!-- GALLERY SHOWCASE -->
   <div class="content-section">
-    <h2>A Glimpse Into <span class="highlight">Our Academy</span></h2>
+    <h2><span data-i18n="gallery-heading-1">A Glimpse Into</span> <span class="highlight" data-i18n="gallery-heading-2">Our Academy</span></h2>
     <div class="section-divider"></div>
     <div class="gallery-grid">
       <div class="gallery-item" onclick="openLightbox(this.querySelector('img'))">
         <img src="assets/photos/hara.jpeg" alt="Maram English Academy">
-        <div class="gallery-label">📸 Our Learning Environment</div>
+        <div class="gallery-label" data-i18n="gallery-label-1">📸 Our Learning Environment</div>
       </div>
       <div class="gallery-item" onclick="openLightbox(this.querySelector('img'))">
         <img src="assets/photos/monalisa.jpeg" alt="Maram English Academy">
-        <div class="gallery-label">📸 Our Community</div>
+        <div class="gallery-label" data-i18n="gallery-label-2">📸 Our Community</div>
       </div>
       <div class="gallery-item" onclick="openLightbox(this.querySelector('img'))">
         <img src="assets/photos/trumpino.jpeg" alt="Maram English Academy">
-        <div class="gallery-label">📸 Fun Learning Moments</div>
+        <div class="gallery-label" data-i18n="gallery-label-3">📸 Fun Learning Moments</div>
       </div>
       <div class="gallery-item" onclick="openLightbox(this.querySelector('img'))">
         <img src="assets/photos/kasim.jpeg" alt="Maram English Academy">
-        <div class="gallery-label">📸 Classroom Highlights</div>
+        <div class="gallery-label" data-i18n="gallery-label-4">📸 Classroom Highlights</div>
       </div>
     </div>
   </div>
@@ -793,94 +849,94 @@ body.lightbox-open {
   <!-- MISSION -->
   <div class="content-section">
     <div class="mission-card">
-      <p>Our mission is to make English learning enjoyable, effective, and accessible for learners of all ages. We focus on speaking, listening, vocabulary development, grammar, pronunciation, and confidence-building through modern teaching methods and interactive activities.</p>
+      <p data-i18n="mission-text">Our mission is to make English learning enjoyable, effective, and accessible for learners of all ages. We focus on speaking, listening, vocabulary development, grammar, pronunciation, and confidence-building through modern teaching methods and interactive activities.</p>
     </div>
   </div>
 
   <!-- WHAT MAKES US DIFFERENT -->
   <div class="content-section">
-    <h2>What Makes Us <span class="highlight">Different?</span></h2>
+    <h2><span data-i18n="diff-heading-1">What Makes Us</span> <span class="highlight" data-i18n="diff-heading-2">Different?</span></h2>
     <div class="section-divider"></div>
 
     <div class="diff-grid">
-      <div class="diff-item"><div class="icon">★</div><span>Interactive and student-centered lessons</span></div>
-      <div class="diff-item"><div class="icon">★</div><span>Small group classes for personalized attention</span></div>
-      <div class="diff-item"><div class="icon">★</div><span>VIP one-to-one private courses</span></div>
-      <div class="diff-item"><div class="icon">★</div><span>Practical English for real-life communication</span></div>
-      <div class="diff-item"><div class="icon">★</div><span>International conversation opportunities</span></div>
-      <div class="diff-item"><div class="icon">★</div><span>Fun games, role-plays, and creative activities</span></div>
-      <div class="diff-item"><div class="icon">★</div><span>Professional and supportive learning environment</span></div>
+      <div class="diff-item"><div class="icon">★</div><span data-i18n="diff-1">Interactive and student-centered lessons</span></div>
+      <div class="diff-item"><div class="icon">★</div><span data-i18n="diff-2">Small group classes for personalized attention</span></div>
+      <div class="diff-item"><div class="icon">★</div><span data-i18n="diff-3">VIP one-to-one private courses</span></div>
+      <div class="diff-item"><div class="icon">★</div><span data-i18n="diff-4">Practical English for real-life communication</span></div>
+      <div class="diff-item"><div class="icon">★</div><span data-i18n="diff-5">International conversation opportunities</span></div>
+      <div class="diff-item"><div class="icon">★</div><span data-i18n="diff-6">Fun games, role-plays, and creative activities</span></div>
+      <div class="diff-item"><div class="icon">★</div><span data-i18n="diff-7">Professional and supportive learning environment</span></div>
     </div>
   </div>
 
   <!-- OUR PROGRAMS -->
   <div class="content-section">
-    <h2>Our <span class="highlight">Programs</span></h2>
+    <h2><span data-i18n="prog-heading-1"></span> <span class="highlight" data-i18n="prog-heading-2">Programs</span></h2>
     <div class="section-divider"></div>
 
     <div class="programs-grid">
       <div class="program-card">
         <div class="program-banner">🧒</div>
-        <h3>Kids English Courses</h3>
-        <p>Engaging lessons designed to help children build a strong foundation in English through games, stories, conversations, and creative activities.</p>
+        <h3 data-i18n="prog-1-title">Kids English Courses</h3>
+        <p data-i18n="prog-1-desc">Engaging lessons designed to help children build a strong foundation in English through games, stories, conversations, and creative activities.</p>
       </div>
 
       <div class="program-card">
         <div class="program-banner">🌍</div>
-        <h3>General English Courses</h3>
-        <p>Comprehensive courses for teenagers and adults, covering speaking, listening, reading, writing, grammar, and vocabulary.</p>
+        <h3 data-i18n="prog-2-title">General English Courses</h3>
+        <p data-i18n="prog-2-desc">Comprehensive courses for teenagers and adults, covering speaking, listening, reading, writing, grammar, and vocabulary.</p>
       </div>
 
       <div class="program-card">
         <div class="program-banner">👑</div>
-        <h3>VIP Private Courses</h3>
-        <p>Personalized one-to-one lessons tailored to each student's goals, learning style, and schedule.</p>
+        <h3 data-i18n="prog-3-title">VIP Private Courses</h3>
+        <p data-i18n="prog-3-desc">Personalized one-to-one lessons tailored to each student's goals, learning style, and schedule.</p>
       </div>
     </div>
   </div>
 
   <!-- INTERNATIONAL CONVERSATION PROGRAMS -->
   <div class="content-section">
-    <h2>International <span class="highlight">Conversation Programs</span></h2>
+    <h2><span data-i18n="conv-heading-1">International</span> <span class="highlight" data-i18n="conv-heading-2">Conversation Programs</span></h2>
     <div class="section-divider"></div>
 
     <div class="conversation-intro">
-      <p>At Maram English Academy, we believe that language is best learned through real communication. Our International Conversation Programs provide students with unique opportunities to practice English with people from different countries and cultures.</p>
+      <p data-i18n="conv-intro">At Maram English Academy, we believe that language is best learned through real communication. Our International Conversation Programs provide students with unique opportunities to practice English with people from different countries and cultures.</p>
     </div>
 
     <div class="conversation-benefits">
-      <h3>These interactive sessions help learners:</h3>
+      <h3 data-i18n="conv-benefits-heading">These interactive sessions help learners:</h3>
       <div class="benefits-grid">
-        <div class="benefit-item"><span class="benefit-icon">✓</span> Improve speaking fluency and confidence</div>
-        <div class="benefit-item"><span class="benefit-icon">✓</span> Develop real-life communication skills</div>
-        <div class="benefit-item"><span class="benefit-icon">✓</span> Learn about different cultures and perspectives</div>
-        <div class="benefit-item"><span class="benefit-icon">✓</span> Enhance pronunciation and listening abilities</div>
-        <div class="benefit-item"><span class="benefit-icon">✓</span> Build confidence in international conversations</div>
-        <div class="benefit-item"><span class="benefit-icon">✓</span> Use English naturally in meaningful discussions</div>
+        <div class="benefit-item"><span class="benefit-icon">✓</span><span data-i18n="benefit-1"> Improve speaking fluency and confidence</span></div>
+        <div class="benefit-item"><span class="benefit-icon">✓</span><span data-i18n="benefit-2"> Develop real-life communication skills</span></div>
+        <div class="benefit-item"><span class="benefit-icon">✓</span><span data-i18n="benefit-3"> Learn about different cultures and perspectives</span></div>
+        <div class="benefit-item"><span class="benefit-icon">✓</span><span data-i18n="benefit-4"> Enhance pronunciation and listening abilities</span></div>
+        <div class="benefit-item"><span class="benefit-icon">✓</span><span data-i18n="benefit-5"> Build confidence in international conversations</span></div>
+        <div class="benefit-item"><span class="benefit-icon">✓</span><span data-i18n="benefit-6"> Use English naturally in meaningful discussions</span></div>
       </div>
     </div>
 
     <div class="conversation-outro">
-      <p>Our students participate in engaging conversations, cultural exchange activities, group discussions, and special events with international guests, creating an exciting and authentic English-learning experience.</p>
-      <p class="cta-accent">Through these programs, students move beyond textbooks and gain the confidence to communicate with the world.</p>
+      <p data-i18n="conv-outro-1">Our students participate in engaging conversations, cultural exchange activities, group discussions, and special events with international guests, creating an exciting and authentic English-learning experience.</p>
+      <p class="cta-accent" data-i18n="conv-outro-2">Through these programs, students move beyond textbooks and gain the confidence to communicate with the world.</p>
     </div>
   </div>
 
   <!-- OUR VISION -->
   <div class="content-section">
     <div class="vision-block">
-      <h2>Our Vision</h2>
+      <h2 data-i18n="vision-heading">Our Vision</h2>
       <div style="width:60px;height:3px;background:rgba(255,255,255,0.4);border-radius:2px;margin:0 auto 20px;"></div>
-      <p>To empower students with the English skills and confidence they need to succeed academically, professionally, and internationally.</p>
+      <p data-i18n="vision-text">To empower students with the English skills and confidence they need to succeed academically, professionally, and internationally.</p>
     </div>
   </div>
 
   <!-- CTA -->
   <div class="content-section">
     <div class="cta-banner">
-      <h2>Join <span class="highlight">Maram English Academy</span></h2>
-      <p>Start your English journey today and become part of a growing community of learners who are building confidence, creating opportunities, and connecting with the world through English.</p>
-      <button class="btn btn-lg" onclick="showPage('subscriptions')">Get Started</button>
+      <h2><span data-i18n="cta-heading-1">Join</span> <span class="highlight" data-i18n="cta-heading-2">Maram English Academy</span></h2>
+      <p data-i18n="cta-desc">Start your English journey today and become part of a growing community of learners who are building confidence, creating opportunities, and connecting with the world through English.</p>
+      <button class="btn btn-lg" onclick="showPage('subscriptions')" data-i18n="cta-btn">Get Started</button>
     </div>
   </div>
 
@@ -889,8 +945,8 @@ body.lightbox-open {
 <!-- SUBSCRIPTIONS -->
 <div id="subscriptions" class="section">
   <div class="hero">
-    <h1>English Course <span class="highlight">Subscription Plans</span></h1>
-    <p>Choose the plan that fits your learning goals and start your journey today</p>
+    <h1><span data-i18n="sub-heading-1">English Course</span> <span class="highlight" data-i18n="sub-heading-2">Subscription Plans</span></h1>
+    <p data-i18n="sub-desc">Choose the plan that fits your learning goals and start your journey today</p>
   </div>
 
   <div class="content-section" style="padding-top: 0;">
@@ -899,84 +955,84 @@ body.lightbox-open {
       <a class="plan-card" href="https://wa.me/message/XHRG4VHBTBZ4H1" target="_blank" rel="noopener noreferrer">
         <div class="plan-banner">
           <div class="plan-emoji">👥</div>
-          <div class="plan-type">Small Group</div>
+          <div class="plan-type" data-i18n="sub-plan-1-type">Small Group</div>
         </div>
-        <h3>Single Level Course</h3>
+        <h3 data-i18n="sub-plan-1-title">Single Level Course</h3>
         <div class="plan-details">
           <div class="plan-detail-item">
             <span class="detail-icon">👤</span>
-            <span>Maximum <strong>2 students</strong> per class</span>
+            <span data-i18n-html="sub-plan-1-d1">Maximum <strong>2 students</strong> per class</span>
           </div>
           <div class="plan-detail-item">
             <span class="detail-icon">📅</span>
-            <span>Duration: <strong>1.5 months</strong></span>
+            <span data-i18n-html="sub-plan-1-d2">Duration: <strong>1.5 months</strong></span>
           </div>
           <div class="plan-detail-item">
             <span class="detail-icon">📖</span>
-            <span><strong>13 lessons</strong> total</span>
+            <span data-i18n-html="sub-plan-1-d3"><strong>13 lessons</strong> total</span>
           </div>
           <div class="plan-detail-item">
             <span class="detail-icon">⏱</span>
-            <span>Each lesson is <strong>1 full hour</strong></span>
+            <span data-i18n-html="sub-plan-1-d4">Each lesson is <strong>1 full hour</strong></span>
           </div>
         </div>
-        <span class="plan-cta">Inquire Now →</span>
+        <span class="plan-cta" data-i18n="sub-cta">Inquire Now →</span>
       </a>
 
       <a class="plan-card" href="https://wa.me/message/XHRG4VHBTBZ4H1" target="_blank" rel="noopener noreferrer">
         <div class="plan-banner">
           <div class="plan-emoji">👑</div>
-          <div class="plan-type">One-to-One</div>
-          <span class="plan-badge">Popular</span>
+          <div class="plan-type" data-i18n="sub-plan-2-type">One-to-One</div>
+          <span class="plan-badge" data-i18n="sub-plan-2-badge">Popular</span>
         </div>
-        <h3>VIP Private Course</h3>
+        <h3 data-i18n="sub-plan-2-title">VIP Private Course</h3>
         <div class="plan-details">
           <div class="plan-detail-item">
             <span class="detail-icon">👤</span>
-            <span><strong>One-to-one</strong> learning (Teacher & Student only)</span>
+            <span data-i18n-html="sub-plan-2-d1"><strong>One-to-one</strong> learning (Teacher &amp; Student only)</span>
           </div>
           <div class="plan-detail-item">
             <span class="detail-icon">📅</span>
-            <span>Duration: <strong>1.5 to 2 months</strong></span>
+            <span data-i18n-html="sub-plan-2-d2">Duration: <strong>1.5 to 2 months</strong></span>
           </div>
           <div class="plan-detail-item">
             <span class="detail-icon">📖</span>
-            <span><strong>15 lessons</strong> total</span>
+            <span data-i18n-html="sub-plan-2-d3"><strong>15 lessons</strong> total</span>
           </div>
           <div class="plan-detail-item">
             <span class="detail-icon">⏱</span>
-            <span>Each lesson is <strong>1 full hour</strong></span>
+            <span data-i18n-html="sub-plan-2-d4">Each lesson is <strong>1 full hour</strong></span>
           </div>
         </div>
-        <span class="plan-cta">Inquire Now →</span>
+        <span class="plan-cta" data-i18n="sub-cta">Inquire Now →</span>
       </a>
 
       <a class="plan-card" href="https://wa.me/message/XHRG4VHBTBZ4H1" target="_blank" rel="noopener noreferrer">
         <div class="plan-banner">
           <div class="plan-emoji">🎯</div>
-          <div class="plan-type">Complete Program</div>
-          <span class="plan-badge">Best Value</span>
+          <div class="plan-type" data-i18n="sub-plan-3-type">Complete Program</div>
+          <span class="plan-badge" data-i18n="sub-plan-3-badge">Best Value</span>
         </div>
-        <h3>Complete English Course</h3>
+        <h3 data-i18n="sub-plan-3-title">Complete English Course</h3>
         <div class="plan-details">
           <div class="plan-detail-item">
             <span class="detail-icon">📅</span>
-            <span>Duration: <strong>4 months</strong></span>
+            <span data-i18n-html="sub-plan-3-d1">Duration: <strong>4 months</strong></span>
           </div>
           <div class="plan-detail-item">
             <span class="detail-icon">📅</span>
-            <span><strong>3 lessons</strong> per week</span>
+            <span data-i18n-html="sub-plan-3-d2"><strong>3 lessons</strong> per week</span>
           </div>
           <div class="plan-detail-item">
             <span class="detail-icon">📖</span>
-            <span><strong>48–50 lessons</strong> in total</span>
+            <span data-i18n-html="sub-plan-3-d3"><strong>48–50 lessons</strong> in total</span>
           </div>
           <div class="plan-detail-item">
             <span class="detail-icon">⏱</span>
-            <span>Each lesson is <strong>1 full hour</strong></span>
+            <span data-i18n-html="sub-plan-3-d4">Each lesson is <strong>1 full hour</strong></span>
           </div>
         </div>
-        <span class="plan-cta">Inquire Now →</span>
+        <span class="plan-cta" data-i18n="sub-cta">Inquire Now →</span>
       </a>
 
     </div>
@@ -984,7 +1040,7 @@ body.lightbox-open {
 </div>
 
 <div class="footer">
-  © 2026 Maram English Academy
+  <span data-i18n="footer-text">© 2026 Maram English Academy</span>
 </div>
 
 <!-- LIGHTBOX -->
@@ -1039,6 +1095,331 @@ document.addEventListener('keydown', function(e) {
     }
   }
 });
+
+/* ── LANGUAGE SWITCHER ── */
+const translations = {
+  'logo-text': {
+    en: 'Maram English Academy',
+    ar: 'أكاديمية مرام للغة الإنجليزية'
+  },
+  'nav-home': {
+    en: 'Home',
+    ar: 'الرئيسية'
+  },
+  'nav-subscriptions': {
+    en: 'Subscriptions',
+    ar: 'الباقات'
+  },
+  'hero-title-1': {
+    en: 'Maram',
+    ar: 'مرام'
+  },
+  'hero-title-2': {
+    en: 'English Academy',
+    ar: 'أكاديمية اللغة الإنجليزية'
+  },
+  'hero-subtitle': {
+    en: 'Learn English with Confidence',
+    ar: 'تعلم الإنجليزية بثقة'
+  },
+  'hero-desc': {
+    en: 'Maram English Academy is an innovative online and in-person English learning academy dedicated to helping students develop real-world communication skills through interactive, engaging, and practical lessons.',
+    ar: 'أكاديمية مرام للغة الإنجليزية هي أكاديمية تعليمية مبتكرة عبر الإنترنت وحضوريًا، مكرسة لمساعدة الطلاب على تطوير مهارات التواصل الواقعي من خلال دروس تفاعلية وشيقة وعملية.'
+  },
+  'gallery-heading-1': {
+    en: 'A Glimpse Into',
+    ar: 'لمحة عن'
+  },
+  'gallery-heading-2': {
+    en: 'Our Academy',
+    ar: 'أكاديميتنا'
+  },
+  'gallery-label-1': {
+    en: '📸 Our Learning Environment',
+    ar: '📸 بيئتنا التعليمية'
+  },
+  'gallery-label-2': {
+    en: '📸 Our Community',
+    ar: '📸 مجتمعنا'
+  },
+  'gallery-label-3': {
+    en: '📸 Fun Learning Moments',
+    ar: '📸 لحظات تعليمية ممتعة'
+  },
+  'gallery-label-4': {
+    en: '📸 Classroom Highlights',
+    ar: '📸 أبرز لحظات الفصل'
+  },
+  'mission-text': {
+    en: 'Our mission is to make English learning enjoyable, effective, and accessible for learners of all ages. We focus on speaking, listening, vocabulary development, grammar, pronunciation, and confidence-building through modern teaching methods and interactive activities.',
+    ar: 'مهمتنا هي جعل تعلم اللغة الإنجليزية ممتعًا وفعالًا ومتاحًا للمتعلمين من جميع الأعمار. نركز على التحدث والاستماع وتطوير المفردات والقواعد والنطق وبناء الثقة من خلال أساليب تدريس حديثة وأنشطة تفاعلية.'
+  },
+  'diff-heading-1': {
+    en: 'What Makes Us',
+    ar: 'ما يميزنا'
+  },
+  'diff-heading-2': {
+    en: 'Different?',
+    ar: 'عن غيرنا؟'
+  },
+  'diff-1': {
+    en: 'Interactive and student-centered lessons',
+    ar: 'دروس تفاعلية تركز على الطالب'
+  },
+  'diff-2': {
+    en: 'Small group classes for personalized attention',
+    ar: 'فصول مجموعات صغيرة لاهتمام شخصي'
+  },
+  'diff-3': {
+    en: 'VIP one-to-one private courses',
+    ar: 'دورات خاصة فردية VIP'
+  },
+  'diff-4': {
+    en: 'Practical English for real-life communication',
+    ar: 'الإنجليزية العملية للتواصل في الحياة الواقعية'
+  },
+  'diff-5': {
+    en: 'International conversation opportunities',
+    ar: 'فرص محادثة دولية'
+  },
+  'diff-6': {
+    en: 'Fun games, role-plays, and creative activities',
+    ar: 'ألعاب ممتعة ولعب أدوار وأنشطة إبداعية'
+  },
+  'diff-7': {
+    en: 'Professional and supportive learning environment',
+    ar: 'بيئة تعليمية مهنية وداعمة'
+  },
+  'prog-heading-1': {
+    en: 'Our',
+    ar: ''
+  },
+  'prog-heading-2': {
+    en: 'Programs',
+    ar: 'برامجنا'
+  },
+  'prog-1-title': {
+    en: 'Kids English Courses',
+    ar: 'دورات الإنجليزية للأطفال'
+  },
+  'prog-1-desc': {
+    en: 'Engaging lessons designed to help children build a strong foundation in English through games, stories, conversations, and creative activities.',
+    ar: 'دروس شيقة مصممة لمساعدة الأطفال على بناء أساس قوي في اللغة الإنجليزية من خلال الألعاب والقصص والمحادثات والأنشطة الإبداعية.'
+  },
+  'prog-2-title': {
+    en: 'General English Courses',
+    ar: 'دورات الإنجليزية العامة'
+  },
+  'prog-2-desc': {
+    en: 'Comprehensive courses for teenagers and adults, covering speaking, listening, reading, writing, grammar, and vocabulary.',
+    ar: 'دورات شاملة للمراهقين والبالغين، تغطي التحدث والاستماع والقراءة والكتابة والقواعد والمفردات.'
+  },
+  'prog-3-title': {
+    en: 'VIP Private Courses',
+    ar: 'الدورات الخاصة VIP'
+  },
+  'prog-3-desc': {
+    en: 'Personalized one-to-one lessons tailored to each student\'s goals, learning style, and schedule.',
+    ar: 'دروس فردية مخصصة تناسب أهداف كل طالب وأسلوب تعلمه وجدوله.'
+  },
+  'conv-heading-1': {
+    en: 'International',
+    ar: 'برامج'
+  },
+  'conv-heading-2': {
+    en: 'Conversation Programs',
+    ar: 'المحادثة الدولية'
+  },
+  'conv-intro': {
+    en: 'At Maram English Academy, we believe that language is best learned through real communication. Our International Conversation Programs provide students with unique opportunities to practice English with people from different countries and cultures.',
+    ar: 'في أكاديمية مرام للغة الإنجليزية، نؤمن بأن أفضل طريقة لتعلم اللغة هي من خلال التواصل الحقيقي. تقدم برامج المحادثة الدولية لدينا فرصًا فريدة للطلاب لممارسة اللغة الإنجليزية مع أشخاص من دول وثقافات مختلفة.'
+  },
+  'conv-benefits-heading': {
+    en: 'These interactive sessions help learners:',
+    ar: 'هذه الجلسات التفاعلية تساعد المتعلمين على:'
+  },
+  'benefit-1': {
+    en: ' Improve speaking fluency and confidence',
+    ar: ' تحسين طلاقة التحدث والثقة'
+  },
+  'benefit-2': {
+    en: ' Develop real-life communication skills',
+    ar: ' تطوير مهارات التواصل في الحياة الواقعية'
+  },
+  'benefit-3': {
+    en: ' Learn about different cultures and perspectives',
+    ar: ' التعرف على ثقافات ووجهات نظر مختلفة'
+  },
+  'benefit-4': {
+    en: ' Enhance pronunciation and listening abilities',
+    ar: ' تعزيز مهارات النطق والاستماع'
+  },
+  'benefit-5': {
+    en: ' Build confidence in international conversations',
+    ar: ' بناء الثقة في المحادثات الدولية'
+  },
+  'benefit-6': {
+    en: ' Use English naturally in meaningful discussions',
+    ar: ' استخدام الإنجليزية بشكل طبيعي في مناقشات هادفة'
+  },
+  'conv-outro-1': {
+    en: 'Our students participate in engaging conversations, cultural exchange activities, group discussions, and special events with international guests, creating an exciting and authentic English-learning experience.',
+    ar: 'يشارك طلابنا في محادثات شيقة وأنشطة تبادل ثقافي ومناقشات جماعية وفعاليات خاصة مع ضيوف دوليين، مما يخلق تجربة تعليمية مثيرة وحقيقية للغة الإنجليزية.'
+  },
+  'conv-outro-2': {
+    en: 'Through these programs, students move beyond textbooks and gain the confidence to communicate with the world.',
+    ar: 'من خلال هذه البرامج، يتجاوز الطلاب الكتب المدرسية ويكتسبون الثقة للتواصل مع العالم.'
+  },
+  'vision-heading': {
+    en: 'Our Vision',
+    ar: 'رؤيتنا'
+  },
+  'vision-text': {
+    en: 'To empower students with the English skills and confidence they need to succeed academically, professionally, and internationally.',
+    ar: 'تمكين الطلاب بالمهارات الإنجليزية والثقة التي يحتاجونها للنجاح أكاديميًا ومهنيًا ودوليًا.'
+  },
+  'cta-heading-1': {
+    en: 'Join',
+    ar: 'انضم إلى'
+  },
+  'cta-heading-2': {
+    en: 'Maram English Academy',
+    ar: 'أكاديمية مرام للغة الإنجليزية'
+  },
+  'cta-desc': {
+    en: 'Start your English journey today and become part of a growing community of learners who are building confidence, creating opportunities, and connecting with the world through English.',
+    ar: 'ابدأ رحلتك في تعلم الإنجليزية اليوم وكن جزءًا من مجتمع متزايد من المتعلمين الذين يبنون الثقة ويخلقون الفرص ويتواصلون مع العالم من خلال الإنجليزية.'
+  },
+  'cta-btn': {
+    en: 'Get Started',
+    ar: 'ابدأ الآن'
+  },
+  'sub-heading-1': {
+    en: 'English Course',
+    ar: 'باقات الاشتراك'
+  },
+  'sub-heading-2': {
+    en: 'Subscription Plans',
+    ar: 'لدورات اللغة الإنجليزية'
+  },
+  'sub-desc': {
+    en: 'Choose the plan that fits your learning goals and start your journey today',
+    ar: 'اختر الباقة التي تناسب أهدافك التعليمية وابدأ رحلتك اليوم'
+  },
+  'sub-plan-1-type': {
+    en: 'Small Group',
+    ar: 'مجموعة صغيرة'
+  },
+  'sub-plan-1-title': {
+    en: 'Single Level Course',
+    ar: 'دورة مستوى واحد'
+  },
+  'sub-plan-1-d1': {
+    en: 'Maximum <strong>2 students</strong> per class',
+    ar: 'الحد الأقصى <strong>2 طلاب</strong> في الفصل'
+  },
+  'sub-plan-1-d2': {
+    en: 'Duration: <strong>1.5 months</strong>',
+    ar: 'المدة: <strong>1.5 شهر</strong>'
+  },
+  'sub-plan-1-d3': {
+    en: '<strong>13 lessons</strong> total',
+    ar: '<strong>13 درسًا</strong> إجمالاً'
+  },
+  'sub-plan-1-d4': {
+    en: 'Each lesson is <strong>1 full hour</strong>',
+    ar: 'كل درس <strong>ساعة كاملة</strong>'
+  },
+  'sub-plan-2-type': {
+    en: 'One-to-One',
+    ar: 'فردي'
+  },
+  'sub-plan-2-badge': {
+    en: 'Popular',
+    ar: 'الأكثر طلبًا'
+  },
+  'sub-plan-2-title': {
+    en: 'VIP Private Course',
+    ar: 'دورة خاصة VIP'
+  },
+  'sub-plan-2-d1': {
+    en: '<strong>One-to-one</strong> learning (Teacher &amp; Student only)',
+    ar: 'تعلم <strong>فردي</strong> (المعلم والطالب فقط)'
+  },
+  'sub-plan-2-d2': {
+    en: 'Duration: <strong>1.5 to 2 months</strong>',
+    ar: 'المدة: <strong>1.5 إلى 2 شهر</strong>'
+  },
+  'sub-plan-2-d3': {
+    en: '<strong>15 lessons</strong> total',
+    ar: '<strong>15 درسًا</strong> إجمالاً'
+  },
+  'sub-plan-2-d4': {
+    en: 'Each lesson is <strong>1 full hour</strong>',
+    ar: 'كل درس <strong>ساعة كاملة</strong>'
+  },
+  'sub-plan-3-type': {
+    en: 'Complete Program',
+    ar: 'برنامج كامل'
+  },
+  'sub-plan-3-badge': {
+    en: 'Best Value',
+    ar: 'أفضل قيمة'
+  },
+  'sub-plan-3-title': {
+    en: 'Complete English Course',
+    ar: 'دورة الإنجليزية الكاملة'
+  },
+  'sub-plan-3-d1': {
+    en: 'Duration: <strong>4 months</strong>',
+    ar: 'المدة: <strong>4 أشهر</strong>'
+  },
+  'sub-plan-3-d2': {
+    en: '<strong>3 lessons</strong> per week',
+    ar: '<strong>3 دروس</strong> في الأسبوع'
+  },
+  'sub-plan-3-d3': {
+    en: '<strong>48–50 lessons</strong> in total',
+    ar: '<strong>48–50 درسًا</strong> إجمالاً'
+  },
+  'sub-plan-3-d4': {
+    en: 'Each lesson is <strong>1 full hour</strong>',
+    ar: 'كل درس <strong>ساعة كاملة</strong>'
+  },
+  'sub-cta': {
+    en: 'Inquire Now →',
+    ar: 'استفسر الآن ←'
+  },
+  'footer-text': {
+    en: '© 2026 Maram English Academy',
+    ar: '© 2026 أكاديمية مرام للغة الإنجليزية'
+  }
+};
+
+let currentLang = 'en';
+
+function switchLang() {
+  const newLang = currentLang === 'en' ? 'ar' : 'en';
+  currentLang = newLang;
+  
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (translations[key] && translations[key][newLang]) {
+      el.textContent = translations[key][newLang];
+    }
+  });
+  
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.dataset.i18nHtml;
+    if (translations[key] && translations[key][newLang]) {
+      el.innerHTML = translations[key][newLang];
+    }
+  });
+  
+  document.documentElement.lang = newLang;
+  document.documentElement.dir = newLang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langToggle').textContent = newLang === 'en' ? '🇸🇦 AR' : '🇬🇧 EN';
+}
 </script>
 
 </body>
